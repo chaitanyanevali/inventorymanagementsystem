@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockFlow - Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f0f1a; min-height: 100vh; font-family: 'Segoe UI', sans-serif; display: flex; }
+
+    /* Left panel */
+    .left-panel {
+      width: 45%;
+      background: linear-gradient(135deg, #1a1a3e, #0f0f1a);
+      border-right: 1px solid #2a2a45;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem;
+      text-align: center;
+    }
+    .left-panel .logo { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+    .left-panel .logo span { color: #2563eb; }
+    .left-panel .tagline { font-size: 13px; color: #555; margin-bottom: 3rem; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+    .stat-box { background: #1e1e35; border: 1px solid #2a2a45; border-radius: 12px; padding: 1rem; text-align: left; }
+    .stat-box .num { font-size: 22px; font-weight: 700; color: #2563eb; }
+    .stat-box .lbl { font-size: 11px; color: #555; margin-top: 2px; }
+    .illustration { font-size: 80px; margin-bottom: 2rem; }
+
+    /* Right panel */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .form-box { width: 100%; max-width: 380px; }
+    .form-title { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .form-subtitle { font-size: 13px; color: #555; margin-bottom: 2rem; }
+
+    /* Role pills */
+    .role-pills { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+    .role-pill { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #2a2a45; background: #1e1e35; color: #888; font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .role-pill i { display: block; font-size: 18px; margin-bottom: 4px; }
+    .role-pill.active { border-color: #2563eb; color: #2563eb; background: #1a2040; }
+
+    /* Inputs */
+    .input-wrap { position: relative; margin-bottom: 1rem; }
+    .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #444; font-size: 15px; }
+    .form-input { width: 100%; background: #1e1e35; border: 1px solid #2a2a45; border-radius: 10px; padding: 12px 14px 12px 38px; color: #e0e0e0; font-size: 13px; outline: none; transition: border 0.2s; }
+    .form-input:focus { border-color: #2563eb; }
+    .form-input::placeholder { color: #444; }
+
+    /* Extras */
+    .form-extras { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .check-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #888; cursor: pointer; }
+    .check-wrap input { accent-color: #2563eb; }
+    .forgot { font-size: 12px; color: #2563eb; text-decoration: none; }
+
+    /* Button */
+    .submit-btn { width: 100%; padding: 13px; background: #2563eb; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s; letter-spacing: 0.03em; margin-bottom: 1.5rem; }
+    .submit-btn:hover { background: #1d4fd8; }
+
+    /* Divider */
+    .divider { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background:#2a2a45; }
+    .divider span { font-size: 11px; color: #444; }
+
+    /* Demo box */
+    .demo-box { background: #1e1e35; border: 1px solid #2a2a45; border-radius: 10px; padding: 12px 16px; font-size: 11px; color: #555; }
+    .demo-box strong { color: #888; display: block; margin-bottom: 6px; font-size: 12px; }
+    .demo-row { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .demo-row .role-tag { color: #888; }
+    .demo-row .creds { color: #2563eb; }
+
+    /* Bottom link */
+    .bottom-link { text-align: center; font-size: 12px; color: #555; margin-top: 1.25rem; }
+    .bottom-link a { color: #2563eb; text-decoration: none; }
+
+    /* Register extras */
+    .reg-only { display: none; }
+    .reg-only.show { display: block; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .left-panel { width: 100%; padding: 2rem 1.5rem; border-right: none; border-bottom: 1px solid #2a2a45; }
+      .illustration { font-size: 50px; margin-bottom: 1rem; }
+      .stat-grid { grid-template-columns: repeat(4, 1fr); }
+      .left-panel .tagline { margin-bottom: 1.5rem; }
+      .right-panel { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left panel -->
+  <div class="left-panel">
+    <div class="illustration">📦</div>
+    <div class="logo">Stock<span>Flow</span></div>
+    <div class="tagline">Smart inventory management for modern retail</div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="num">4k+</div><div class="lbl">Products tracked</div></div>
+      <div class="stat-box"><div class="num">99%</div><div class="lbl">Uptime</div></div>
+      <div class="stat-box"><div class="num">12+</div><div class="lbl">Categories</div></div>
+      <div class="stat-box"><div class="num">Real</div><div class="lbl">Time alerts</div></div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="right-panel">
+    <div class="form-box">
+
+      <div class="form-title" id="formTitle">Welcome back</div>
+      <div class="form-subtitle" id="formSubtitle">Sign in to manage your inventory</div>
+
+      <!-- Role pills -->
+      <div class="role-pills">
+        <div class="role-pill active" id="role-admin" onclick="selectRole('admin')">
+          <i class="bi bi-shield-check"></i> Admin
+        </div>
+        <div class="role-pill" id="role-employee" onclick="selectRole('employee')">
+          <i class="bi bi-person-badge"></i> Employee
+        </div>
+      </div>
+
+      <!-- Register only: full name -->
+      <div class="reg-only" id="nameWrap">
+        <div class="input-wrap">
+          <i class="bi bi-person input-icon"></i>
+          <input type="text" class="form-input" id="regName" placeholder="Full name">
+        </div>
+      </div>
+
+      <!-- Username -->
+      <div class="input-wrap">
+        <i class="bi bi-person-circle input-icon"></i>
+        <input type="text" class="form-input" id="username" placeholder="Username or Employee ID">
+      </div>
+
+      <!-- Password -->
+      <div class="input-wrap">
+        <i class="bi bi-lock input-icon"></i>
+        <input type="password" class="form-input" id="password" placeholder="Password">
+      </div>
+
+      <!-- Confirm password (register only) -->
+      <div class="reg-only input-wrap" id="confirmWrap">
+        <i class="bi bi-lock-fill input-icon"></i>
+        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm password">
+      </div>
+
+      <!-- Remember + Forgot (login only) -->
+      <div class="form-extras" id="loginExtras">
+        <label class="check-wrap">
+          <input type="checkbox"> Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <!-- Submit -->
+      <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">Sign In</button>
+
+      <!-- Divider -->
+      <div class="divider" id="demoDivider"><span>demo credentials</span></div>
+
+      <!-- Demo box -->
+      <div class="demo-box" id="demoBox">
+        <strong>Try these to login:</strong>
+        <div class="demo-row"><span class="role-tag">🛡️ Admin</span><span class="creds">admin / admin123</span></div>
+        <div class="demo-row"><span class="role-tag">👤 Employee</span><span class="creds">EMP-001 / emp123</span></div>
+      </div>
+
+      <!-- Bottom link -->
+      <div class="bottom-link" id="bottomLink">
+        Don't have an account? <a href="javascript:void(0)" onclick="switchTab('register')">Register here</a>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  let currentTab = 'login';
+  let currentRole = 'admin';
+
+  function switchTab(tab) {
+    currentTab = tab;
+    const isReg = tab === 'register';
+    document.querySelectorAll('.reg-only').forEach(el => el.classList.toggle('show', isReg));
+    document.getElementById('loginExtras').style.display = isReg ? 'none' : 'flex';
+    document.getElementById('submitBtn').textContent = isReg ? 'Create Account' : 'Sign In';
+    document.getElementById('formTitle').textContent = isReg ? 'Create account' : 'Welcome back';
+    document.getElementById('formSubtitle').textContent = isReg ? 'Register to get started' : 'Sign in to manage your inventory';
+    document.getElementById('demoBox').style.display = isReg ? 'none' : 'block';
+    document.getElementById('demoDivider').style.display = isReg ? 'none' : 'flex';
+    document.getElementById('bottomLink').innerHTML = isReg
+      ? 'Already have an account? <a href="javascript:void(0)" onclick="switchTab(\'login\')">Sign in</a>'
+      : 'Don\'t have an account? <a href="javascript:void(0)" onclick="switchTab(\'register\')">Register here</a>';
+  }
+
+  function selectRole(role) {
+    currentRole = role;
+    document.getElementById('role-admin').classList.toggle('active', role === 'admin');
+    document.getElementById('role-employee').classList.toggle('active', role === 'employee');
+    document.getElementById('username').placeholder = role === 'admin' ? 'Username e.g. admin' : 'Employee ID e.g. EMP-001';
+  }
+
+  function handleSubmit() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (currentTab === 'register') {
+      const confirm = document.getElementById('confirmPassword').value.trim();
+      if (!username || !password || !confirm) return alert('Please fill all fields');
+      if (password !== confirm) return alert('Passwords do not match');
+      alert('Account created! Please sign in.');
+      switchTab('login');
+      return;
+    }
+
+    if (!username || !password) return alert('Please enter your credentials');
+
+    if (currentRole === 'admin' && username === 'admin' && password === 'admin123') {
+      window.location.href = 'index.html';
+    } else if (currentRole === 'employee' && username === 'EMP-001' && password === 'emp123') {
+      window.location.href = 'index.html';
+    } else {
+      alert('Invalid credentials! Check the demo credentials below.');
+    }
+  }
+</script>
+
+</body>
+</html>
